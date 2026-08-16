@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>東京から2〜3時間の穴場温泉 16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:#F5F7F8;color:#1A2428;font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif;line-height:1.7;font-size:15px}
+img{max-width:100%;display:block}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 100px}
+
+/* ---- hero ---- */
+.hero{padding:60px 0 30px}
+.hero .eyebrow{font-family:"Lilita One",sans-serif;font-size:13px;letter-spacing:.16em;color:#C9622F}
+.hero h1{font-size:clamp(30px,5.2vw,46px);font-weight:900;line-height:1.2;letter-spacing:-.03em;margin-top:6px}
+.hero .sub{margin-top:16px;max-width:62ch;color:#43535A;font-size:15px}
+.hero .note{margin-top:14px;max-width:62ch;font-size:12.5px;color:#7C8B92;border-left:3px solid #D3DCDF;padding-left:12px}
+
+/* ---- controls ---- */
+.controls{position:sticky;top:0;z-index:30;background:rgba(245,247,248,.94);backdrop-filter:blur(8px);
+  padding:14px 0;margin-top:22px;border-bottom:1px solid #E1E7E9}
+.controls .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls .lbl{font-size:11px;font-weight:900;letter-spacing:.12em;color:#8FA0A7;margin-right:2px}
+.chip{cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;background:#fff;border:1.5px solid #D3DCDF;
+  border-radius:999px;padding:5px 13px;color:#43535A;transition:.12s}
+.chip:hover{border-color:#14606E;color:#14606E}
+.chip[aria-pressed="true"]{background:#14606E;border-color:#14606E;color:#fff}
+.count{font-size:12px;color:#8FA0A7;margin-left:auto}
+
+/* ---- card ---- */
+.list{display:flex;flex-direction:column;gap:26px;margin-top:26px}
+.card{background:#fff;border-radius:18px;box-shadow:0 3px 18px rgba(26,36,40,.08);overflow:hidden;scroll-margin-top:80px}
+
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:#E4E9EB}
+.photos figure{position:relative;background:#DDE4E6;min-height:190px;overflow:hidden}
+.photos img{width:100%;height:100%;min-height:190px;object-fit:cover}
+.photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 12px 8px;color:#fff;font-size:11.5px;line-height:1.45;
+  background:linear-gradient(to top,rgba(10,20,24,.85),rgba(10,20,24,0))}
+.photos figcaption b{font-weight:700;display:block}
+.photos figcaption small{opacity:.72;font-size:10px}
+
+.body{display:grid;grid-template-columns:1fr 1.05fr}
+@media(max-width:780px){.body{grid-template-columns:1fr}}
+.left{padding:24px;border-right:1px solid #E4E9EB}
+@media(max-width:780px){.left{border-right:none;border-bottom:1px solid #E4E9EB}}
+.yomi{font-size:11px;letter-spacing:.18em;color:#8FA0A7}
+.left h2{font-size:27px;font-weight:900;line-height:1.18;letter-spacing:-.025em;margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pills span{font-size:11.5px;font-weight:700;background:#E8F1F3;color:#14606E;border-radius:6px;padding:4px 9px}
+.pills .hot{background:#FDEEE9;color:#B5432B}
+.pills .q{background:#FFF4DC;color:#8A6318}
+.lead{margin-top:15px;font-size:14px;color:#3B4A50}
+.sec{margin-top:17px}
+.sec h3{font-size:11px;letter-spacing:.16em;color:#8FA0A7;margin-bottom:6px}
+.sec p{font-size:13.5px;color:#3B4A50}
+.sec b{color:#14606E}
+.inns{display:flex;flex-wrap:wrap;gap:6px}
+.inns span{font-size:12px;border:1px solid #D3DCDF;border-radius:6px;padding:4px 9px;color:#3B4A50}
+
+.right{padding:24px;background:#FAFCFC}
+.right > h3{font-size:12px;font-weight:900;letter-spacing:.08em;color:#14606E;margin-bottom:14px}
+.daylabel{font-size:10.5px;font-weight:900;letter-spacing:.12em;color:#8FA0A7;margin:0 0 8px}
+.daylabel.d2{margin-top:14px}
+.tl{list-style:none;position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:#D3DCDF}
+.tl li{position:relative;padding:0 0 14px}
+.tl li::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #14606E}
+.tl.d2 li::before{border-color:#C9622F}
+.tl time{display:block;font-family:"Roboto Mono",monospace;font-size:11px;font-weight:700;color:#14606E}
+.tl.d2 time{color:#C9622F}
+.tl b{display:block;font-size:13.5px;font-weight:700;margin-top:1px}
+.tl small{font-size:12px;color:#6B7C83;line-height:1.6;display:block;margin-top:1px}
+
+.maparea{margin-top:18px}
+.mapbtn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;
+  background:#fff;border:1.5px solid #14606E;border-radius:999px;padding:7px 15px;color:#14606E}
+.mapbtn:hover{background:#14606E;color:#fff}
+.mapbox{margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid #D3DCDF;line-height:0}
+.mapbox iframe{width:100%;height:300px;border:0}
+
+footer{margin-top:56px;padding-top:24px;border-top:1px solid #E1E7E9;font-size:12.5px;color:#7C8B92}
+footer p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">ONSEN ANABA — 16 QUIET HOT SPRINGS NEAR TOKYO</div>
+  <h1>東京から2〜3時間の<br>穴場温泉 16</h1>
+  <p class="sub">草津・箱根・熱海のような混雑を避け、「なぜここは空いているのか」が説明できる温泉地だけを集めました。行き止まりの一軒宿、療養が目的の湯治場、観光動線から外れた谷。松山（道後・奥道後）で心地よかった静けさの方向です。所要時間は東京駅・新宿からの標準的な鉄道＋バス／送迎の目安。</p>
+  <p class="note">写真はWikimedia Commonsの実写のみを使用し、各カットに撮影者とライセンスを明記しています。温泉地そのものの写真が存在しない場所は、近隣の名所であることをキャプションに明記しました。宿・店は営業状況が変わるため、予約前に公式サイトでご確認ください。</p>
+</header>
+
+<div class="controls">
+  <div class="row">
+    <span class="lbl">エリア</span>
+    <button class="chip" data-f="all" aria-pressed="true">すべて</button>
+    <button class="chip" data-f="群馬">群馬</button>
+    <button class="chip" data-f="栃木">栃木</button>
+    <button class="chip" data-f="神奈川">神奈川</button>
+    <button class="chip" data-f="新潟">新潟</button>
+    <button class="chip" data-f="長野">長野</button>
+    <button class="chip" data-f="山梨">山梨</button>
+    <button class="chip" data-f="静岡">静岡</button>
+    <button class="chip" data-f="埼玉">埼玉</button>
+    <button class="chip" data-f="千葉">千葉</button>
+    <button class="chip" data-f="福島">福島</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <span class="lbl">並び</span>
+    <button class="chip" data-s="time" aria-pressed="true">近い順</button>
+    <button class="chip" data-s="quiet">静かな順</button>
+    <span class="count" id="count"></span>
+  </div>
+</div>
+
+<main class="list" id="list"></main>
+
+<footer>
+  <p>写真: Wikimedia Commons（各写真のキャプションに撮影者・ライセンスを記載）。CC BY / CC BY-SA / CC0 / パブリックドメインの画像のみを使用しています。</p>
+  <p>地図: Google マップ埋め込み。所要時間・泉質・宿の情報は一般に公開されている資料に基づく目安で、実際の運行・営業状況は各公式サイトでご確認ください。</p>
+</footer>
+
+</div>
+
+<script>
+const C = "Wikimedia Commons";
+const D = [
+{
+ name:"貝掛温泉", yomi:"KAIKAKE ONSEN", pref:"新潟", place:"新潟県湯沢町",
+ mins:100, time:"1時間40分", quiet:5,
+ route:"上越新幹線 越後湯沢 75分 ＋ 宿の送迎 15分",
+ sen:"ナトリウム・カルシウム-塩化物泉／源泉37℃",
+ pills:["一軒宿・全17室","ぬる湯 37℃","目の湯"],
+ lead:"越後湯沢の駅から車で15分、谷ひとつ隔てた山中に宿が1軒だけ。スキーで沸く湯沢の喧騒がここまで届かない。江戸期から「目の湯」と呼ばれた湯治宿。",
+ why:"行き止まりの一軒宿で、通り抜ける道がない。日帰り入浴の受付が時間限定なので、日中も宿泊客だけの時間が長い。",
+ fun:"源泉37℃のぬる湯と加温槽の交互浴。1時間浸かっていられる。露天は渓流沿いで冬は雪見。湯上がりは広縁で読書、夜は灯りが少なく星がよく見える。",
+ eat:"夕食は宿の会席。外に出るなら越後湯沢駅前<b>中野屋 湯沢本店</b>の布海苔つなぎのへぎそば、駅ナカ<b>ぽんしゅ館</b>で越後の酒の利き酒。",
+ inns:["貝掛温泉（一軒宿）"],
+ map:"貝掛温泉 新潟県湯沢町",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/1/11/KaikakeOnsen1.jpg",cap:"貝掛温泉の露天風呂",cr:"Siriusplot / CC BY-SA 3.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/%E6%B9%AF%E6%B2%A2%E3%81%AE%E3%80%8C%E3%81%B8%E3%81%8E%E3%81%9D%E3%81%B0%E3%80%8D.jpg/1280px-%E6%B9%AF%E6%B2%A2%E3%81%AE%E3%80%8C%E3%81%B8%E3%81%8E%E3%81%9D%E3%81%B0%E3%80%8D.jpg",cap:"湯沢のへぎそば",cr:"Syced / CC0"}],
+ d1:[["11:30","東京駅発","上越新幹線とき／越後湯沢 12:45着"],["13:00","駅前でへぎそば","中野屋 湯沢本店。布海苔の独特のコシ"],["14:00","ぽんしゅ館で利き酒","駅ナカ。越後の酒をコインで試飲"],["15:00","送迎バスでチェックイン","着いたらそのまま長湯へ"],["18:00","夕食 → 夜の露天","灯りが少なく星がよく見える"]],
+ d2:[["07:00","朝湯","いちばん空く時間。ぬる湯を1時間"],["10:30","チェックアウト・送迎で駅へ"],["12:00","越後湯沢発／東京 13:15着","午後には都内に戻れる"]]
+},
+{
+ name:"法師温泉 長寿館", yomi:"HOSHI ONSEN", pref:"群馬", place:"群馬県みなかみ町",
+ mins:140, time:"2時間20分", quiet:5,
+ route:"上越新幹線 上毛高原 70分 ＋ バス・送迎 50分",
+ sen:"カルシウム・ナトリウム-硫酸塩泉／足元湧出",
+ pills:["一軒宿","国登録有形文化財","足元湧出"],
+ lead:"三国峠の手前、標高800mの行き止まりに宿が1軒。明治28年築の「法師乃湯」は湯船の底の玉石の間から源泉が湧き上がる、日本でも数少ない足元湧出の浴舎。",
+ why:"車道の終点で、この先へ抜けられない。バス便が少なく、来るのは宿に泊まる人だけ。周辺に商店も飲食店もない。",
+ fun:"アーチ窓の法師乃湯（時間帯で女性専用あり）と、露天のある玉城乃湯。館内の本館・別館そのものが登録有形文化財で、廊下を歩くだけで時間が潰せる。10月下旬〜11月上旬の紅葉が見頃。",
+ eat:"食事は宿で完結。道中に寄るなら<b>道の駅 たくみの里</b>で手打ちそばと農産物、猿ヶ京の温泉街。",
+ inns:["長寿館（一軒宿）"],
+ map:"法師温泉 長寿館 群馬県みなかみ町",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Hoshi_Onsen.jpg/1280px-Hoshi_Onsen.jpg",cap:"法師温泉 長寿館",cr:"Qurren / CC BY-SA 3.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/c/c7/Michinoeki_takumi_no_sato.jpg",cap:"道の駅 たくみの里（道中・みなかみ町）",cr:"Filler / CC BY-SA 3.0"}],
+ d1:[["10:00","東京駅発","上越新幹線／上毛高原 11:15着"],["11:45","たくみの里で昼食","手打ちそば。農村風景の中を少し歩く"],["14:30","バス・送迎で法師温泉へ","電波が弱いので着く前に連絡を済ませる"],["15:30","法師乃湯","足元から湧く湯。混浴時間と女性専用時間を確認"],["18:00","夕食 → 玉城乃湯で夜の露天"]],
+ d2:[["06:30","朝いちばんの法師乃湯","人がいない時間帯。窓から朝の光が入る"],["09:30","館内散歩","本館・別館の登録有形文化財を見て回る"],["11:00","チェックアウト → 上毛高原へ"],["13:30","上毛高原発／東京 14:45着"]]
+},
+{
+ name:"板室温泉", yomi:"ITAMURO ONSEN", pref:"栃木", place:"栃木県那須塩原市",
+ mins:110, time:"1時間50分", quiet:4,
+ route:"東北新幹線 那須塩原 70分 ＋ バス 35分",
+ sen:"アルカリ性単純温泉／「下野の薬湯」",
+ pills:["国民保養温泉地","静養向き","アート"],
+ lead:"那須高原の賑わいから外れた那珂川の上流。国民保養温泉地に早くから指定された「静養する温泉」で、遊ぶ施設がないぶん、来る人の目的がはっきりしている。",
+ why:"那須の観光ルート（那須街道・りんどう湖・那須どうぶつ王国）から谷ひとつ外れており、通過交通がない。土産物屋も少なく、団体バスの寄り道先にならない。",
+ fun:"肌当たりの柔らかいアルカリ単純泉で長湯向き。宿「大黒屋」は現代美術のコレクションと常設展示を持ち、湯治しながら作品を見る滞在ができる。木の俣渓谷の遊歩道歩きもいい。",
+ eat:"温泉街に飲食店はほぼ無く、夕食は宿。日中に足を伸ばすなら那須塩原・黒磯の<b>SHOZO CAFE</b>（黒磯のカフェ文化の起点）や<b>チーズガーデン</b>。",
+ inns:["大黒屋（湯治＋現代美術）","幸乃湯温泉","板室温泉 グリーングリーン"],
+ map:"板室温泉 栃木県那須塩原市",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Tochigikendo_r266-1.JPG/1280px-Tochigikendo_r266-1.JPG",cap:"板室へ至る栃木県道266号（板室温泉そのものの公開写真がないため道中の写真）",cr:"ほぶ / パブリックドメイン"}],
+ d1:[["10:00","東京駅発","東北新幹線／那須塩原 11:15着"],["11:30","黒磯でランチ","SHOZO CAFE 周辺。駅から徒歩圏"],["14:00","バスで板室温泉へ","那須塩原駅から約35分"],["15:00","チェックイン → 大浴場","ぬるめの単純泉をゆっくり"],["17:00","館内のアート鑑賞 → 夕食"]],
+ d2:[["08:00","朝湯 → 那珂川沿いを散歩"],["10:30","チェックアウト"],["11:30","木の俣渓谷の遊歩道","車があれば。橋から見下ろす渓谷"],["15:00","那須塩原発／東京 16:15着"]]
+},
+{
+ name:"塩原元湯温泉", yomi:"SHIOBARA MOTOYU", pref:"栃木", place:"栃木県那須塩原市",
+ mins:130, time:"2時間10分", quiet:5,
+ route:"東北新幹線 那須塩原 70分 ＋ バス 60分",
+ sen:"含硫黄-ナトリウム・炭酸水素塩泉／にごり湯",
+ pills:["宿3軒のみ","にごり湯","墨の湯"],
+ lead:"11か所ある塩原温泉郷の中で、いちばん奥の谷底。1659年の地震で集落ごと埋没して以来ここに戻った宿は3軒だけで、今もその3軒しかない。",
+ why:"温泉郷のメインストリート（塩原温泉バスターミナル周辺）から山道を登った先の袋小路。大型バスが入れず、宿が3軒しかないので物理的に人数が増えない。",
+ fun:"3軒それぞれ湯が違い、日帰りでの湯めぐりができる。大出館の「墨の湯」は鉄分で黒く濁る全国的にも珍しい湯。渓谷の紅葉は10月下旬〜11月上旬。塩原の吊り橋群と回顧の滝も近い。",
+ eat:"元湯には店がないので夕食は宿。日中は塩原温泉街に降りて、ご当地の<b>スープ入り焼きそば</b>（釜彦が発祥とされる）と、クレープ状の<b>とて焼</b>。",
+ inns:["大出館（墨の湯）","元泉館","ゑびすや"],
+ map:"塩原元湯温泉 栃木県那須塩原市",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Motoyu_Onsen_01.JPG/1280px-Motoyu_Onsen_01.JPG",cap:"塩原元湯温泉",cr:"zom / CC BY-SA 3.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/0/0a/Soup_in_yakisoba.JPG",cap:"塩原名物 スープ入り焼きそば",cr:"Snap55 / CC BY 3.0"}],
+ d1:[["10:00","東京駅発","東北新幹線／那須塩原 11:15着"],["12:00","塩原温泉街で昼食","スープ入り焼きそば。食後にとて焼"],["13:30","塩原の吊り橋・回顧の滝","渓谷沿いの遊歩道を1時間ほど"],["15:30","バスで元湯へチェックイン"],["16:00","墨の湯 → 夕食"]],
+ d2:[["07:00","朝湯"],["09:30","3軒の湯めぐり","日帰り入浴で残り2軒を回る"],["12:00","チェックアウト → バスで塩原温泉街へ"],["15:00","那須塩原発／東京 16:15着"]]
+},
+{
+ name:"沢渡温泉", yomi:"SAWATARI ONSEN", pref:"群馬", place:"群馬県中之条町",
+ mins:160, time:"2時間40分", quiet:5,
+ route:"上越・北陸新幹線＋吾妻線 中之条 120分 ＋ バス 35分",
+ sen:"含硫黄-カルシウム・ナトリウム-硫酸塩泉",
+ pills:["一浴玉の肌","草津の仕上げ湯","宿10軒弱"],
+ lead:"草津から山をひとつ越えた反対側。強酸性の草津で湯ただれした肌を鎮める「草津の仕上げ湯」として湯治客が通った土地で、今も宿は10軒弱の小さな温泉街。",
+ why:"草津・四万という二大目的地に挟まれた通過点で、旅行商品の目的地になりにくい。共同浴場と数軒の宿があるだけで、観光施設がない。",
+ fun:"「一浴玉の肌」と言われるなめらかな湯。まるほん旅館の天保年間からの湯屋が代表格。暮坂峠を越えて四万温泉へ抜けるドライブ、隔年秋の中之条ビエンナーレ（町じゅうが会場になる現代美術祭）。",
+ eat:"温泉街に店は少ないので夕食は宿。日中は四万温泉の<b>柏屋カフェ</b>、中之条の道の駅で地場の野菜と、群馬らしい<b>湯の花まんじゅう</b>。",
+ inns:["まるほん旅館（天保の湯屋）","龍鳴館","宮田屋旅館"],
+ map:"沢渡温泉 群馬県中之条町",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Sawatari_Onsen_public_bath.jpg/1280px-Sawatari_Onsen_public_bath.jpg",cap:"沢渡温泉の共同浴場",cr:"Qurren / CC BY-SA 4.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Yunohana_Manj%C5%AB.JPG/1280px-Yunohana_Manj%C5%AB.JPG",cap:"湯の花まんじゅう（群馬の温泉まんじゅう）",cr:"M yanagisawa / CC0"}],
+ d1:[["09:30","東京駅発","新幹線＋吾妻線／中之条 11:30着"],["12:00","中之条で昼食・道の駅"],["13:30","バスで沢渡温泉へ","約35分"],["14:30","チェックイン → まるほん旅館の湯屋"],["17:00","共同浴場 → 夕食"]],
+ d2:[["07:30","朝湯"],["10:00","チェックアウト → 四万温泉へ","暮坂峠越え。柏屋カフェで休憩"],["13:30","中之条へ戻る"],["16:00","中之条発／東京 18:00着"]]
+},
+{
+ name:"霧積温泉 金湯館", yomi:"KIRIZUMI ONSEN", pref:"群馬", place:"群馬県安中市",
+ mins:120, time:"2時間", quiet:5,
+ route:"北陸新幹線 安中榛名 60分 ＋ 送迎・林道 ＋ 徒歩",
+ sen:"カルシウム・ナトリウム-硫酸塩泉／約39℃",
+ pills:["一軒宿","携帯圏外","ぬる湯"],
+ lead:"碓氷峠の中腹、林道の終点からさらに歩いて入る一軒宿。明治には避暑地として賑わい、伊藤博文が憲法草案を練った土地だが、今残る宿はごくわずか。",
+ why:"車で宿の前まで入れない（宿の車が細い林道を上がる／季節によっては徒歩）。携帯の電波も届かない。この不便さがそのまま人数の上限になっている。",
+ fun:"39℃前後の無色透明なぬる湯を延々と。森村誠一『人間の証明』の「麦わら帽子」の舞台で、その一節が刻まれた碑がある。下界に降りたら碓氷峠の廃線跡（アプトの道）を歩き、めがね橋こと碓氷第三橋梁へ。",
+ eat:"宿の食事が基本。下山後は横川駅前の<b>おぎのや</b>で峠の釜めし、隣接の碓氷峠鉄道文化むら。",
+ inns:["金湯館（一軒宿）","霧積館"],
+ map:"霧積温泉 金湯館 群馬県安中市",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Kirizumi_onsen_hotspa_parking.jpg/1280px-Kirizumi_onsen_hotspa_parking.jpg",cap:"霧積温泉の入口（ここから先は徒歩・送迎）",cr:"ブルーノ・プラス / CC BY 4.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/3/3e/%E5%B3%A0%E3%81%AE%E9%87%9C%E3%82%81%E3%81%97%E4%B8%AD%E8%BA%AB.jpg",cap:"横川の峠の釜めし",cr:"Wikimedia Commons / CC BY-SA 3.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Usui_Bridge_Gunma_prefecture2024.jpg/1280px-Usui_Bridge_Gunma_prefecture2024.jpg",cap:"碓氷第三橋梁「めがね橋」（近隣・アプトの道）",cr:"Charlie fong / CC BY-SA 4.0"}],
+ d1:[["10:30","東京駅発","北陸新幹線／安中榛名 11:30着"],["12:00","横川へ移動、峠の釜めし","おぎのや本店。碓氷峠鉄道文化むらも隣"],["13:30","アプトの道を歩く","めがね橋まで往復2時間ほど"],["16:00","宿の送迎で霧積へ","ここから電波が入らなくなる"],["18:00","ぬる湯 → 夕食 → 星"]],
+ d2:[["07:00","朝湯","39℃。長く入れる"],["10:00","『人間の証明』の碑まで散歩"],["11:30","下山 → 横川・安中榛名へ"],["15:00","安中榛名発／東京 16:00着"]]
+},
+{
+ name:"湯宿温泉", yomi:"YUJUKU ONSEN", pref:"群馬", place:"群馬県みなかみ町",
+ mins:130, time:"2時間10分", quiet:4,
+ route:"上越新幹線 上毛高原 70分 ＋ バス 25分",
+ sen:"ナトリウム・カルシウム-硫酸塩・塩化物泉／熱め",
+ pills:["旧宿場町","共同浴場4つ","宿5軒ほど"],
+ lead:"三国街道の旧宿場。石畳の細い路地に宿が5軒ほど残り、その路地に共同浴場が4つ（窪湯・松の湯・竹の湯・小滝の湯）点在する、生活の温泉。",
+ why:"水上・猿ヶ京・法師へ向かう車が国道をそのまま通り過ぎる位置にある。看板が小さく、意識して曲がらないと入れない路地の集落。",
+ fun:"宿泊すると共同浴場の鍵を貸してもらえるので、浴衣で路地を歩いて4つ回るのが本筋。湯は熱めで、短く入って涼む昔ながらのリズム。近くの<b>たくみの里</b>では和紙・そば打ち・竹細工などの農村体験ができる。",
+ eat:"温泉街に飲食店はほぼ無いので夕食は宿。日中は<b>たくみの里</b>の手打ちそばと農家レストラン、猿ヶ京の温泉まんじゅう。",
+ inns:["大滝屋旅館","金田屋旅館","太陽館"],
+ map:"湯宿温泉 群馬県みなかみ町",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/2/27/Yujyuku_Onsen_Gunma_01.jpg",cap:"湯宿温泉の街並み",cr:"Wikimedia Commons / CC BY-SA 3.0"}],
+ d1:[["10:00","東京駅発","上越新幹線／上毛高原 11:15着"],["11:45","たくみの里で昼食・体験","そば打ちか和紙。2時間ほど"],["15:00","バスで湯宿温泉へチェックイン"],["16:00","共同浴場めぐり","鍵を借りて浴衣で路地へ"],["18:30","夕食"]],
+ d2:[["07:00","朝の共同浴場","地元の人と一緒になる時間帯"],["10:00","チェックアウト → 猿ヶ京へ"],["13:00","上毛高原へ"],["14:30","上毛高原発／東京 15:45着"]]
+},
+{
+ name:"湯西川温泉", yomi:"YUNISHIGAWA ONSEN", pref:"栃木", place:"栃木県日光市",
+ mins:170, time:"2時間50分", quiet:4,
+ route:"東武 鬼怒川温泉 120分 ＋ 野岩鉄道・バス 50分",
+ sen:"アルカリ性単純温泉／pH8台",
+ pills:["平家落人の里","茅葺き","囲炉裏"],
+ lead:"日光・鬼怒川という超有名地の、さらに奥。平家の落人が隠れ住んだと伝わる集落で、渓流沿いに茅葺きの民家が残る。「日本の原風景」という言葉がいちばん当てはまる場所。",
+ why:"鬼怒川から私鉄とバスを乗り継いで1時間近く。行った先は行き止まりで、ここまで来るのは目的を持った人だけ。そもそも「隠れる」ために選ばれた地形。",
+ fun:"囲炉裏を囲む食事が名物で、岩魚の串焼きと熊鍋・鹿肉の郷土料理。平家集落の茅葺きの家並みを歩く。紅葉は10月下旬〜11月上旬、冬（1〜2月）は河原に無数のかまくらを灯す「かまくら祭」。",
+ eat:"宿の囲炉裏会席が主役。<b>本家伴久</b>の渓流に架かる橋を渡る囲炉裏の食事処が代表格。日中は集落内の食事処で蕎麦とゆば。",
+ inns:["本家伴久（江戸期創業）","平の高房（全室露天付き）","揚羽"],
+ map:"湯西川温泉 栃木県日光市",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Yunishigawa_Onsen_01.JPG/1280px-Yunishigawa_Onsen_01.JPG",cap:"湯西川温泉",cr:"Abasaa / パブリックドメイン"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Salt-grilled_charr_%E5%B2%A9%E9%AD%9A%E3%81%AE%E5%A1%A9%E7%84%BC%E3%81%8D.jpg/1280px-Salt-grilled_charr_%E5%B2%A9%E9%AD%9A%E3%81%AE%E5%A1%A9%E7%84%BC%E3%81%8D.jpg",cap:"岩魚の塩焼き（囲炉裏料理の定番）",cr:"ウィキ太郎 / パブリックドメイン"}],
+ d1:[["09:00","浅草発","東武特急／鬼怒川温泉 11:00着"],["11:30","野岩鉄道・バスで湯西川へ","湯西川温泉駅からバス25分"],["13:00","集落を歩く","茅葺きの家並みと平家の里"],["15:00","チェックイン → 露天"],["18:00","囲炉裏の夕食","岩魚の串焼き、熊鍋"]],
+ d2:[["07:30","朝の露天 → 渓流沿いを散歩"],["10:30","チェックアウト"],["12:00","鬼怒川へ戻る"],["14:00","鬼怒川温泉発／浅草 16:00着"]]
+},
+{
+ name:"七沢温泉", yomi:"NANASAWA ONSEN", pref:"神奈川", place:"神奈川県厚木市",
+ mins:80, time:"1時間20分", quiet:4,
+ route:"小田急 本厚木 55分 ＋ バス 25分",
+ sen:"強アルカリ性単純温泉／pH10前後",
+ pills:["いちばん近い","ぬるぬる湯","宿数軒"],
+ lead:"新宿から小田急1本＋バスで着いてしまう丹沢の麓。日帰り客が主役の温泉地なので、泊まると夕方から急に静かになる。この一覧でいちばん近い。",
+ why:"「泊まる場所」として認識されておらず、日帰り入浴と登山の拠点として消費されている。宿は数軒しかなく、夜には周囲に人がいなくなる。",
+ fun:"pH10前後の強アルカリで、湯に入った瞬間にぬるぬるする分かりやすい美肌湯。<b>福元館</b>には小林多喜二が特高から逃れて潜伏した離れが現存する。日向薬師の重文の本堂、大山阿夫利神社へのケーブルカー、七沢森林公園。",
+ eat:"厚木の名物は<b>シロコロ・ホルモン</b>（B-1グランプリ優勝の分厚い豚ホルモン）。七沢には古民家の手打ちそば<b>石庵</b>。大山に上がるなら豆腐料理。",
+ inns:["福元館（多喜二の離れが現存）","七沢荘","元湯玉川館"],
+ map:"七沢温泉 神奈川県厚木市",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Gate_of_Nanasawa_Onsen-kyo_-_01.JPG/1280px-Gate_of_Nanasawa_Onsen-kyo_-_01.JPG",cap:"七沢温泉郷の入口",cr:"Thirteen-fri / CC BY-SA 4.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/0/0a/Atsugi_shirokoro_01.JPG",cap:"厚木シロコロ・ホルモン",cr:"Captain76 / パブリックドメイン"}],
+ d1:[["11:00","新宿発","小田急／本厚木 11:55着"],["12:30","七沢へ、石庵で手打ちそば"],["14:00","日向薬師","重文の茅葺き本堂。参道の杉並木"],["16:00","チェックイン → ぬるぬるの湯"],["18:30","夕食"]],
+ d2:[["08:00","朝湯"],["10:00","七沢森林公園を歩く"],["12:30","本厚木へ。シロコロ・ホルモンで昼","駅前に専門店が集まる"],["15:00","本厚木発／新宿 15:55着"]]
+},
+{
+ name:"中川温泉", yomi:"NAKAGAWA ONSEN", pref:"神奈川", place:"神奈川県山北町",
+ mins:120, time:"2時間", quiet:4,
+ route:"小田急 新松田 80分 ＋ バス 45分",
+ sen:"強アルカリ性単純温泉／pH10前後",
+ pills:["信玄の隠し湯","西丹沢","宿6軒ほど"],
+ lead:"丹沢湖のさらに奥、西丹沢の谷の行き止まり。武田信玄が北条攻めの傷兵を癒したと伝わる「信玄の隠し湯」で、宿は6軒ほど。",
+ why:"丹沢湖の観光客はダムと湖畔で引き返し、その先の谷まで入ってこない。バスの終点に近く、通り抜ける道路がない。",
+ fun:"pH10の美肌湯。<b>箒杉</b>（樹齢2000年、国の天然記念物の巨大な杉）が集落のすぐそばにあり、これを見に行くだけで来た甲斐がある。丹沢湖の周遊、西丹沢の渓流沿い歩き。紅葉は11月中旬〜下旬。",
+ eat:"夕食は宿。丹沢のやまめ・にじますの川魚料理を出す宿が多い。日中は<b>道の駅 山北</b>、山北駅前の商店街。",
+ inns:["信玄館","魚山亭やまぶき","丹沢ホテル時之栖"],
+ map:"中川温泉 神奈川県山北町",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Lake_Tanzawa_02.jpg/1280px-Lake_Tanzawa_02.jpg",cap:"丹沢湖（中川温泉の手前・近隣）",cr:"Σ64 / CC BY 3.0"}],
+ d1:[["10:30","新宿発","小田急／新松田 11:50着"],["12:30","バスで丹沢湖へ","湖畔で昼食・休憩"],["14:30","箒杉を見る","樹齢2000年。集落の中に立つ"],["15:30","チェックイン → ぬるぬるの湯"],["18:00","川魚の夕食"]],
+ d2:[["08:00","朝湯 → 中川沿いを散歩"],["10:30","チェックアウト"],["12:00","道の駅 山北で昼食"],["15:00","新松田発／新宿 16:20着"]]
+},
+{
+ name:"柴原温泉", yomi:"SHIBAHARA ONSEN", pref:"埼玉", place:"埼玉県秩父市",
+ mins:150, time:"2時間30分", quiet:5,
+ route:"西武秩父線 西武秩父 100分 ＋ 秩父鉄道・バス 40分",
+ sen:"単純硫黄冷鉱泉（加温）／ぬるっとした肌触り",
+ pills:["宿3〜4軒","秩父の谷","札所めぐり"],
+ lead:"秩父市街から荒川沿いに山へ入った小さな谷。宿は3〜4軒しかなく、秩父の観光客は市街・長瀞・三峯神社に集まるので、ここまで来る人がいない。",
+ why:"秩父の主要観光地から全部外れた位置にある小さな谷。宿の数がそもそも少なく、日帰り施設もないため人が増えようがない。",
+ fun:"ぬるっとした肌触りの硫黄冷鉱泉。拠点にして秩父を回れるのが強みで、<b>三峯神社</b>（標高1100m、朝は雲海が出る）、秩父札所三十四観音めぐり、長瀞のライン下り。紅葉は11月中旬。冬は三十槌の氷柱。",
+ eat:"秩父は食べるものが多い。わらじほどの大きさの<b>わらじカツ丼</b>（安田屋が有名）、素朴な<b>珍達そば</b>、B級の<b>みそポテト</b>、そして秩父そば。地酒は秩父錦・武甲正宗。",
+ inns:["柳屋","かやの家","菅沼館"],
+ map:"柴原温泉 埼玉県秩父市",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Shibahara-onsen_Hot_spring.jpg/1280px-Shibahara-onsen_Hot_spring.jpg",cap:"柴原温泉",cr:"おにく / CC0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/f/fc/ChichibusobaMusashiya.jpg",cap:"秩父そば",cr:"Japanbird / CC BY-SA 4.0"}],
+ d1:[["09:30","池袋発","西武特急ラビュー／西武秩父 11:10着"],["11:30","秩父市街で昼食","わらじカツ丼かそば。みそポテトも"],["13:00","札所めぐり","市街地に近い数か寺を歩いて回る"],["16:00","バスで柴原温泉へチェックイン"],["18:00","夕食"]],
+ d2:[["08:00","朝湯"],["10:00","三峯神社へ","山上の奥宮。朝の空気がいい"],["14:00","西武秩父へ戻る、祭の湯で休憩"],["16:25","西武秩父発／池袋 18:05着"]]
+},
+{
+ name:"鹿教湯温泉", yomi:"KAKEYU ONSEN", pref:"長野", place:"長野県上田市",
+ mins:160, time:"2時間40分", quiet:4,
+ route:"北陸新幹線 上田 90分 ＋ バス 50分",
+ sen:"弱アルカリ性単純温泉／46℃前後",
+ pills:["療養温泉","国民保養温泉地","外湯あり"],
+ lead:"上田と松本を結ぶ旧道沿いの谷。温泉病院を核にした「療養する温泉地」で、リハビリのために長期滞在する人の街。観光地としてのアピールをしていない。",
+ why:"観光ではなく療養が目的の温泉地なので、旅行会社の商品にならず、団体バスが来ない。街の時間の流れが観光地のそれではない。",
+ fun:"内村川の渓谷に架かる屋根付きの<b>五台橋</b>とその先の文殊堂が象徴的な風景。外湯「文殊の湯」に入れる。川沿いの遊歩道が整備され、歩くために作られた温泉地という感じがある。紅葉は11月上旬。",
+ eat:"街に食事処はあるが早く閉まるので夕食は宿。上田に出るなら盛りの凄い蕎麦の<b>刀屋</b>、上田城。別所温泉の北向観音も同じ方面。",
+ inns:["つるや旅館","河鹿荘","斎藤ホテル（やや大きめ）"],
+ map:"鹿教湯温泉 長野県上田市",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/3/31/Kakeyuonsen-street%E9%B9%BF%E6%95%99%E6%B9%AF%E6%B8%A9%E6%B3%89%E8%A1%97.jpg",cap:"鹿教湯温泉の温泉街",cr:"岡田奈良 / CC BY-SA 3.0"}],
+ d1:[["09:30","東京駅発","北陸新幹線／上田 11:00着"],["11:30","上田で昼食","刀屋の蕎麦。量に注意"],["13:00","上田城を歩く"],["15:00","バスで鹿教湯温泉へ"],["16:30","文殊の湯 → 夕食"]],
+ d2:[["07:30","朝湯"],["09:00","五台橋と文殊堂","屋根付きの橋を渡って山門へ"],["10:30","内村川の遊歩道を歩く"],["12:30","バスで上田へ"],["15:00","上田発／東京 16:30着"]]
+},
+{
+ name:"甲子温泉 大黒屋", yomi:"KASHI ONSEN", pref:"福島", place:"福島県西郷村",
+ mins:150, time:"2時間30分", quiet:5,
+ route:"東北新幹線 新白河 80分 ＋ バス・送迎 50分",
+ sen:"単純温泉／足元湧出の大岩風呂",
+ pills:["一軒宿","大岩風呂","阿武隈源流"],
+ lead:"新白河から阿武隈川の源流へ分け入った谷にある一軒宿。名物の「大岩風呂」は川べりの岩をくり抜いた巨大な湯船で、底の岩の間から源泉が湧き上がる。",
+ why:"甲子トンネルが開通して車で行けるようにはなったが、宿は今も1軒だけ。周囲に集落も店もなく、通過する人が立ち寄る対象にならない。",
+ fun:"大岩風呂に尽きる。天井が高く、渓流の音だけが響く空間で、湯量が多いので体感が良い。ほかに恵振の湯。宿の前から阿武隈川源流沿いの散歩道。甲子高原の紅葉は10月中旬〜下旬と早め。",
+ eat:"食事は宿で完結。行き帰りに白河へ寄るなら、手打ちの縮れ麺と自家製チャーシューの<b>白河ラーメン</b>（とら食堂が本家筋）。南湖公園、白河小峰城も近い。",
+ inns:["甲子温泉 大黒屋（一軒宿）"],
+ map:"甲子温泉 大黒屋 福島県西郷村",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/%E7%94%B2%E5%AD%90%E6%B8%A9%E6%B3%89.jpg/1280px-%E7%94%B2%E5%AD%90%E6%B8%A9%E6%B3%89.jpg",cap:"甲子温泉",cr:"Duff Figgy / CC BY-SA 3.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/%E7%99%BD%E6%B2%B3%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3.jpg/1280px-%E7%99%BD%E6%B2%B3%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3.jpg",cap:"白河ラーメン",cr:"Rararamen / CC BY-SA 4.0"}],
+ d1:[["10:00","東京駅発","東北新幹線／新白河 11:20着"],["11:45","白河ラーメンで昼食"],["13:00","白河小峰城・南湖公園"],["15:00","バス・送迎で甲子温泉へ"],["16:00","大岩風呂 → 夕食"]],
+ d2:[["06:30","朝いちの大岩風呂","誰もいない時間。湯の音だけ"],["09:30","阿武隈川源流沿いを散歩"],["11:00","チェックアウト → 新白河へ"],["14:00","新白河発／東京 15:20着"]]
+},
+{
+ name:"養老渓谷温泉", yomi:"YORO KEIKOKU", pref:"千葉", place:"千葉県大多喜町・市原市",
+ mins:110, time:"1時間50分", quiet:3,
+ route:"内房線・小湊鉄道 or いすみ鉄道で 110分",
+ sen:"含ヨウ素-ナトリウム-塩化物泉／黒褐色のモール泉",
+ pills:["黒い湯","紅葉は12月","ローカル線"],
+ lead:"房総半島の内陸。太古の植物由来で紅茶よりも濃い黒褐色の湯が湧く。海沿いの観光ルートから完全に外れており、鉄道はローカル線だけ。",
+ why:"房総の観光客は海（館山・鴨川・勝浦）へ流れる。内陸の渓谷までは小湊鉄道・いすみ鉄道の本数の少ないローカル線が主で、その不便さが人数を絞っている。",
+ fun:"真っ黒な湯に驚くのが第一。<b>粟又の滝</b>から続く川沿いの遊歩道は片道2km弱の平坦な道で歩きやすい。廃隧道の<b>弘文洞跡</b>。小湊鉄道のトロッコ列車。房総の紅葉は<b>12月上旬</b>と日本でいちばん遅く、他所の紅葉を逃しても間に合う。",
+ eat:"大多喜は城下町で、造り酒屋の<b>豊乃鶴酒造</b>（登録有形文化財）。房総の祝い事の<b>太巻き寿司</b>（切ると絵柄が出る）、川魚料理。養老渓谷駅前には無料の足湯。",
+ inns:["秘湯の宿 滝見苑","川の家（つげ義春が泊まった宿）","渓谷別庭 もちの木"],
+ map:"養老渓谷温泉 千葉県大多喜町",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/%E7%B2%9F%E5%8F%88%E3%81%AE%E6%BB%9D%E9%81%8A%E6%AD%A9%E9%81%93_-_panoramio_%2826%29.jpg/1280px-%E7%B2%9F%E5%8F%88%E3%81%AE%E6%BB%9D%E9%81%8A%E6%AD%A9%E9%81%93_-_panoramio_%2826%29.jpg",cap:"粟又の滝 遊歩道",cr:"くろふね / CC BY 3.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/4/41/%E5%BC%98%E6%96%87%E6%B4%9E%E8%B7%A1%E9%A4%8A%E8%80%81%E6%B8%93%E8%B0%B7P1010122.jpg",cap:"弘文洞跡（養老渓谷）",cr:"白蛇の騎士 / CC BY-SA 3.0"}],
+ d1:[["10:00","東京駅発","内房線・小湊鉄道／養老渓谷 11:50着"],["12:15","駅前の足湯 → 昼食"],["13:30","粟又の滝の遊歩道","片道2km弱の平坦な川沿い"],["16:00","チェックイン → 黒い湯"],["18:00","夕食"]],
+ d2:[["08:00","朝湯"],["10:00","弘文洞跡へ"],["12:00","大多喜の城下町","豊乃鶴酒造。太巻き寿司を買う"],["15:00","いすみ鉄道経由で帰路／東京 17:00着"]]
+},
+{
+ name:"下部温泉", yomi:"SHIMOBE ONSEN", pref:"山梨", place:"山梨県身延町",
+ mins:150, time:"2時間30分", quiet:4,
+ route:"特急ふじかわ（静岡経由）または甲府乗換 150分",
+ sen:"アルカリ性単純温泉／源泉32℃のぬる湯",
+ pills:["信玄の隠し湯","32℃のぬる湯","身延線"],
+ lead:"富士五湖・河口湖の観光動線から完全に外れた身延線沿いの谷。武田の傷兵が湯治したと伝わる「信玄の隠し湯」で、32℃前後のぬる湯にじっと浸かる作法が残る。",
+ why:"山梨の観光は富士山側と甲府に集中し、身延線沿いの谷はそこから外れる。特急でも本数が限られ、通りすがりで寄れる場所ではない。",
+ fun:"32℃の源泉風呂と加温槽を行ったり来たりする交互浴。冷たさに慣れると1時間出られなくなる（<b>古湯坊 源泉舘</b>の源泉風呂が有名）。<b>身延山久遠寺</b>は287段の石段「菩提梯」と巨大な三門、樹齢400年のしだれ桜。身延線の鈍行に乗ること自体が目的になる。",
+ eat:"身延の名物は<b>ゆば</b>（湯葉の刺身・煮物）と<b>みのぶまんじゅう</b>。山梨に来たなら<b>ほうとう</b>。宿の食事は川魚と山菜が中心。",
+ inns:["古湯坊 源泉舘（源泉風呂）","湯元 ホテル大市館","裕貴屋"],
+ map:"下部温泉 山梨県身延町",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/%E8%BA%AB%E5%BB%B6%E5%B1%B1%E4%B9%85%E9%81%A0%E5%AF%BA_-_panoramio.jpg/1280px-%E8%BA%AB%E5%BB%B6%E5%B1%B1%E4%B9%85%E9%81%A0%E5%AF%BA_-_panoramio.jpg",cap:"身延山久遠寺（下部温泉の隣・近隣）",cr:"Yoshio Kohara / CC BY 3.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Houtou.jpg/1280px-Houtou.jpg",cap:"山梨のほうとう",cr:"Wikimedia Commons / CC BY-SA 3.0"}],
+ d1:[["09:00","東京発","甲府乗換 or 特急ふじかわ／下部温泉 11:30着"],["12:00","ほうとうで昼食"],["14:00","チェックイン → 32℃の源泉風呂","冷たいので加温槽と交互に"],["17:00","もう一度長湯 → 夕食"]],
+ d2:[["08:00","朝湯"],["10:00","身延山久遠寺へ","菩提梯287段。ロープウェイもある"],["13:00","ゆば料理の昼食、みのぶまんじゅう"],["15:30","身延発／東京 18:00着"]]
+},
+{
+ name:"湯ヶ島温泉", yomi:"YUGASHIMA ONSEN", pref:"静岡", place:"静岡県伊豆市",
+ mins:160, time:"2時間40分", quiet:4,
+ route:"東海道新幹線 三島 50分 ＋ 伊豆箱根鉄道・バス 90分",
+ sen:"アルカリ性単純泉／狩野川の渓谷沿い",
+ pills:["文豪の宿","わさびの里","天城越え"],
+ lead:"伊豆といえば熱海・伊東・修善寺だが、そこから天城へ向かって山に入った狩野川上流の集落。川端康成が『伊豆の踊子』を書いた土地で、宿は渓谷沿いに点在する。",
+ why:"伊豆の観光客は海岸線と修善寺で止まり、天城越えの山中まで泊まりに来ない。温泉街を作らず、渓谷沿いに宿がばらばらに建っているので、そもそも人が集まる場所がない。",
+ fun:"狩野川の渓流沿いの露天。<b>落合楼村上</b>は建物全体が国の登録有形文化財で、昭和の宮大工の仕事を見に行く価値がある。日本三大名瀑のひとつ<b>浄蓮の滝</b>と、その周囲に広がる<b>わさび田</b>。天城のトンネル（旧天城隧道）まで足を伸ばす。",
+ eat:"伊豆はわさびの一大産地。浄蓮の滝の<b>わさびソフト</b>、すりたてのわさびを乗せる<b>わさび丼</b>が名物。宿では猪鍋・鮎・あまごなど渓流と山の料理。",
+ inns:["落合楼村上（登録有形文化財）","湯ヶ島温泉 白壁荘","たつた"],
+ map:"湯ヶ島温泉 静岡県伊豆市",
+ ph:[
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Joren_Falls_04.jpg/1280px-Joren_Falls_04.jpg",cap:"浄蓮の滝（湯ヶ島の隣・近隣）",cr:"Motokoka / CC BY-SA 4.0"},
+  {u:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/%E3%82%8F%E3%81%95%E3%81%B3%E3%82%A2%E3%82%A4%E3%82%B9%28%E6%89%8B%E5%89%8D%29%E3%81%A8%E3%82%8F%E3%81%95%E3%81%B3%E7%94%B0%28%E8%83%8C%E6%99%AF%29.jpg/1280px-%E3%82%8F%E3%81%95%E3%81%B3%E3%82%A2%E3%82%A4%E3%82%B9%28%E6%89%8B%E5%89%8D%29%E3%81%A8%E3%82%8F%E3%81%95%E3%81%B3%E7%94%B0%28%E8%83%8C%E6%99%AF%29.jpg",cap:"わさび田とわさびアイス",cr:"安息香酸 / CC BY 4.0"}],
+ d1:[["10:00","東京駅発","こだま／三島 10:55着"],["11:30","修善寺で昼食・散策","竹林の小径、修禅寺"],["14:00","バスで湯ヶ島へ"],["15:00","チェックイン → 渓流沿いの露天"],["18:00","猪鍋・渓流魚の夕食"]],
+ d2:[["08:00","朝湯"],["10:00","浄蓮の滝とわさび田","わさびソフト。滝壺まで階段を下りる"],["12:00","わさび丼の昼食"],["14:00","修善寺 → 三島へ"],["16:30","三島発／東京 17:30着"]]
+}
+];
+
+/* ---- render ---- */
+const list = document.getElementById('list');
+const countEl = document.getElementById('count');
+let filter='all', sort='time';
+
+function stars(n){ return '★'.repeat(n)+'☆'.repeat(5-n); }
+
+function card(o){
+  const photos = o.ph.map(p=>
+    `<figure><img loading="lazy" src="${p.u}" alt="${p.cap}">
+     <figcaption><b>${p.cap}</b><small>${p.cr} — ${C}</small></figcaption></figure>`).join('');
+  const tl = (arr,cls)=> `<ul class="tl ${cls}">` + arr.map(r=>
+    `<li><time>${r[0]}</time><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</li>`).join('') + `</ul>`;
+  return `<article class="card" data-pref="${o.pref}">
+    <div class="photos">${photos}</div>
+    <div class="body">
+      <div class="left">
+        <div class="yomi">${o.yomi}</div>
+        <h2>${o.name}</h2>
+        <div class="pills">
+          <span class="hot">東京から ${o.time}</span>
+          <span>${o.place}</span>
+          <span class="q">静けさ ${stars(o.quiet)}</span>
+          ${o.pills.map(p=>`<span>${p}</span>`).join('')}
+        </div>
+        <p class="lead">${o.lead}</p>
+        <div class="sec"><h3>なぜ空いているか</h3><p>${o.why}</p></div>
+        <div class="sec"><h3>泉質</h3><p>${o.sen}</p></div>
+        <div class="sec"><h3>行き方</h3><p>${o.route}</p></div>
+        <div class="sec"><h3>楽しみ方</h3><p>${o.fun}</p></div>
+        <div class="sec"><h3>食べる</h3><p>${o.eat}</p></div>
+        <div class="sec"><h3>宿の例</h3><div class="inns">${o.inns.map(i=>`<span>${i}</span>`).join('')}</div></div>
+        <div class="maparea"><button class="mapbtn" data-q="${o.map}">📍 地図を開く</button></div>
+      </div>
+      <div class="right">
+        <h3>モデルコース｜1泊2日</h3>
+        <p class="daylabel">DAY 1</p>${tl(o.d1,'')}
+        <p class="daylabel d2">DAY 2</p>${tl(o.d2,'d2')}
+      </div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const rows = D
+    .filter(o=> filter==='all' || o.pref===filter)
+    .sort((a,b)=> sort==='time' ? a.mins-b.mins : (b.quiet-a.quiet)||(a.mins-b.mins));
+  list.innerHTML = rows.map(card).join('');
+  countEl.textContent = `${rows.length} 件`;
+}
+
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed', x===b));
+  render();
+}));
+document.querySelectorAll('.chip[data-s]').forEach(b=>b.addEventListener('click',()=>{
+  sort=b.dataset.s;
+  document.querySelectorAll('.chip[data-s]').forEach(x=>x.setAttribute('aria-pressed', x===b));
+  render();
+}));
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('.mapbtn'); if(!b) return;
+  const area=b.parentElement, box=area.querySelector('.mapbox');
+  if(box){ box.remove(); b.textContent='📍 地図を開く'; return; }
+  const d=document.createElement('div'); d.className='mapbox';
+  d.innerHTML='<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q='
+    + encodeURIComponent(b.dataset.q) + '&hl=ja&z=13&output=embed"></iframe>';
+  area.appendChild(d); b.textContent='地図を閉じる';
+});
+
+render();
+</script>
+<script src="devbar.js"></script>
+</body>
+</html>
