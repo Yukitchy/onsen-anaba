@@ -61,7 +61,12 @@ img{max-width:100%;display:block}
 .sec p{font-size:13.5px;color:#3B4A50}
 .sec b{color:#14606E}
 .inns{display:flex;flex-wrap:wrap;gap:6px}
-.inns span{font-size:12px;border:1px solid #D3DCDF;border-radius:6px;padding:4px 9px;color:#3B4A50}
+.inns a{font-size:12px;border:1px solid #D3DCDF;border-radius:6px;padding:4px 9px;color:#3B4A50;text-decoration:none;display:inline-block}
+.inns a:hover{border-color:#14606E;color:#14606E;background:#F2F8F9}
+.inns a::after{content:"↗";font-size:.85em;opacity:.5;margin-left:4px}
+.mlink{color:#14606E;font-weight:700;text-decoration:none;border-bottom:1px dotted #7FB0B8}
+.mlink:hover{border-bottom-style:solid;background:#E8F1F3}
+.mlink::after{content:"↗";font-size:.8em;opacity:.55;margin-left:1px}
 
 .right{padding:24px;background:#FAFCFC}
 .right > h3{font-size:12px;font-weight:900;letter-spacing:.08em;color:#14606E;margin-bottom:14px}
@@ -84,39 +89,46 @@ img{max-width:100%;display:block}
 .mapbox{margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid #D3DCDF;line-height:0}
 .mapbox iframe{width:100%;height:300px;border:0}
 
+.langbtn{position:fixed;top:14px;right:16px;z-index:60;cursor:pointer;font:inherit;font-size:12.5px;font-weight:900;
+  letter-spacing:.06em;background:#fff;border:1.5px solid #14606E;color:#14606E;border-radius:999px;padding:7px 15px;
+  box-shadow:0 2px 10px rgba(26,36,40,.14)}
+.langbtn:hover{background:#14606E;color:#fff}
+@media(max-width:520px){.langbtn{top:10px;right:10px;padding:6px 12px;font-size:12px}}
+
 footer{margin-top:56px;padding-top:24px;border-top:1px solid #E1E7E9;font-size:12.5px;color:#7C8B92}
 footer p+p{margin-top:8px}
 </style>
 </head>
 <body>
+<button id="langbtn" class="langbtn">English</button>
 <div class="wrap">
 
 <header class="hero">
   <div class="eyebrow">ONSEN ANABA — 16 QUIET HOT SPRINGS NEAR TOKYO</div>
-  <h1>東京から2〜3時間の<br>穴場温泉 16</h1>
-  <p class="sub">草津・箱根・熱海のような混雑を避け、「なぜここは空いているのか」が説明できる温泉地だけを集めました。行き止まりの一軒宿、療養が目的の湯治場、観光動線から外れた谷。松山（道後・奥道後）で心地よかった静けさの方向です。所要時間は東京駅・新宿からの標準的な鉄道＋バス／送迎の目安。</p>
-  <p class="note">写真はWikimedia Commonsの実写のみを使用し、各カットに撮影者とライセンスを明記しています。温泉地そのものの写真が存在しない場所は、近隣の名所であることをキャプションに明記しました。宿・店は営業状況が変わるため、予約前に公式サイトでご確認ください。</p>
+  <h1 data-ja="東京から2〜3時間の<br>穴場温泉 16" data-en="16 Quiet Hot Springs<br>2–3 Hours from Tokyo">東京から2〜3時間の<br>穴場温泉 16</h1>
+  <p class="sub" data-ja="草津・箱根・熱海のような混雑を避け、「なぜここは空いているのか」が説明できる温泉地だけを集めました。行き止まりの一軒宿、療養が目的の湯治場、観光動線から外れた谷。松山（道後・奥道後）で心地よかった静けさの方向です。所要時間は東京駅・新宿からの標準的な鉄道＋バス／送迎の目安。" data-en="These are hot springs where you can explain <i>why</i> they stay empty — not Kusatsu, Hakone or Atami. A single inn at the end of a dead-end road; a spa town built for convalescence rather than sightseeing; a valley the tour buses never turn into. Travel times are typical rail + bus or inn shuttle from Tokyo or Shinjuku Station.">草津・箱根・熱海のような混雑を避け、「なぜここは空いているのか」が説明できる温泉地だけを集めました。行き止まりの一軒宿、療養が目的の湯治場、観光動線から外れた谷。松山（道後・奥道後）で心地よかった静けさの方向です。所要時間は東京駅・新宿からの標準的な鉄道＋バス／送迎の目安。</p>
+  <p class="note" data-ja="写真はWikimedia Commonsの実写のみを使用し、各カットに撮影者とライセンスを明記しています。温泉地そのものの写真が存在しない場所は、近隣の名所であることをキャプションに明記しました。宿・店は営業状況が変わるため、予約前に公式サイトでご確認ください。" data-en="All photographs are real images from Wikimedia Commons, credited to the photographer with their licence. Where no photo of the hot spring itself exists, the caption says so and shows a nearby landmark instead. Inns and restaurants change — please check official sites before booking.">写真はWikimedia Commonsの実写のみを使用し、各カットに撮影者とライセンスを明記しています。温泉地そのものの写真が存在しない場所は、近隣の名所であることをキャプションに明記しました。宿・店は営業状況が変わるため、予約前に公式サイトでご確認ください。</p>
 </header>
 
 <div class="controls">
   <div class="row">
-    <span class="lbl">エリア</span>
-    <button class="chip" data-f="all" aria-pressed="true">すべて</button>
-    <button class="chip" data-f="群馬">群馬</button>
-    <button class="chip" data-f="栃木">栃木</button>
-    <button class="chip" data-f="神奈川">神奈川</button>
-    <button class="chip" data-f="新潟">新潟</button>
-    <button class="chip" data-f="長野">長野</button>
-    <button class="chip" data-f="山梨">山梨</button>
-    <button class="chip" data-f="静岡">静岡</button>
-    <button class="chip" data-f="埼玉">埼玉</button>
-    <button class="chip" data-f="千葉">千葉</button>
-    <button class="chip" data-f="福島">福島</button>
+    <span class="lbl" data-ja="エリア" data-en="AREA">エリア</span>
+    <button class="chip" data-f="all" aria-pressed="true" data-ja="すべて" data-en="All">すべて</button>
+    <button class="chip" data-f="群馬" data-ja="群馬" data-en="Gunma">群馬</button>
+    <button class="chip" data-f="栃木" data-ja="栃木" data-en="Tochigi">栃木</button>
+    <button class="chip" data-f="神奈川" data-ja="神奈川" data-en="Kanagawa">神奈川</button>
+    <button class="chip" data-f="新潟" data-ja="新潟" data-en="Niigata">新潟</button>
+    <button class="chip" data-f="長野" data-ja="長野" data-en="Nagano">長野</button>
+    <button class="chip" data-f="山梨" data-ja="山梨" data-en="Yamanashi">山梨</button>
+    <button class="chip" data-f="静岡" data-ja="静岡" data-en="Shizuoka">静岡</button>
+    <button class="chip" data-f="埼玉" data-ja="埼玉" data-en="Saitama">埼玉</button>
+    <button class="chip" data-f="千葉" data-ja="千葉" data-en="Chiba">千葉</button>
+    <button class="chip" data-f="福島" data-ja="福島" data-en="Fukushima">福島</button>
   </div>
   <div class="row" style="margin-top:8px">
-    <span class="lbl">並び</span>
-    <button class="chip" data-s="time" aria-pressed="true">近い順</button>
-    <button class="chip" data-s="quiet">静かな順</button>
+    <span class="lbl" data-ja="並び" data-en="SORT">並び</span>
+    <button class="chip" data-s="time" aria-pressed="true" data-ja="近い順" data-en="Closest first">近い順</button>
+    <button class="chip" data-s="quiet" data-ja="静かな順" data-en="Quietest first">静かな順</button>
     <span class="count" id="count"></span>
   </div>
 </div>
@@ -124,12 +136,13 @@ footer p+p{margin-top:8px}
 <main class="list" id="list"></main>
 
 <footer>
-  <p>写真: Wikimedia Commons（各写真のキャプションに撮影者・ライセンスを記載）。CC BY / CC BY-SA / CC0 / パブリックドメインの画像のみを使用しています。</p>
-  <p>地図: Google マップ埋め込み。所要時間・泉質・宿の情報は一般に公開されている資料に基づく目安で、実際の運行・営業状況は各公式サイトでご確認ください。</p>
+  <p data-ja="写真: Wikimedia Commons（各写真のキャプションに撮影者・ライセンスを記載）。CC BY / CC BY-SA / CC0 / パブリックドメインの画像のみを使用しています。" data-en="Photos: Wikimedia Commons — photographer and licence are credited on every image. Only CC BY / CC BY-SA / CC0 / public-domain images are used.">写真: Wikimedia Commons（各写真のキャプションに撮影者・ライセンスを記載）。CC BY / CC BY-SA / CC0 / パブリックドメインの画像のみを使用しています。</p>
+  <p data-ja="地図: Google マップ埋め込み。所要時間・泉質・宿の情報は一般に公開されている資料に基づく目安で、実際の運行・営業状況は各公式サイトでご確認ください。" data-en="Maps: embedded Google Maps. Travel times, water chemistry and inn details are approximate, drawn from publicly available sources — please confirm timetables and opening status on each official site.">地図: Google マップ埋め込み。所要時間・泉質・宿の情報は一般に公開されている資料に基づく目安で、実際の運行・営業状況は各公式サイトでご確認ください。</p>
 </footer>
 
 </div>
 
+<script src="en.js"></script>
 <script>
 const C = "Wikimedia Commons";
 const D = [
@@ -420,6 +433,27 @@ const D = [
 }
 ];
 
+/* ---- i18n ---- */
+const L = {
+  ja:{from:"東京から",quiet:"静けさ",why:"なぜ空いているか",sen:"泉質",route:"行き方",fun:"楽しみ方",
+      eat:"食べる",inns:"宿の例",course:"モデルコース｜1泊2日",map:"📍 地図を開く",mapClose:"地図を閉じる",
+      unit:n=>`${n} 件`, btn:"English"},
+  en:{from:"From Tokyo",quiet:"Quiet",why:"Why it stays empty",sen:"The water",route:"Getting there",fun:"What to do",
+      eat:"What to eat",inns:"Where to stay",course:"Suggested route — one night, two days",map:"📍 Open map",mapClose:"Close map",
+      unit:n=>`${n} place${n===1?'':'s'}`, btn:"日本語"}
+};
+let lang = 'ja';
+const hasEN = ()=> typeof EN !== 'undefined';
+/* falls back to the Japanese field whenever a translation is missing */
+function t(o,f){
+  if(lang==='en' && hasEN()){ const e = EN[o.name]; if(e && e[f]!==undefined && e[f]!==null) return e[f]; }
+  return o[f];
+}
+function cap(o,i){
+  if(lang==='en' && hasEN()){ const e = EN[o.name]; if(e && e.ph && e.ph[i]) return e.ph[i]; }
+  return o.ph[i].cap;
+}
+
 /* ---- render ---- */
 const list = document.getElementById('list');
 const countEl = document.getElementById('count');
@@ -427,10 +461,26 @@ let filter='all', sort='time';
 
 function stars(n){ return '★'.repeat(n)+'☆'.repeat(5-n); }
 
+const mapUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+/* Turns every <b>…</b> (shops, dishes, landmarks) into a Google Maps link.
+   The query always uses the JAPANESE name — it geocodes far better than romaji —
+   while the visible label stays in whatever language is selected. The n-th bold
+   in the English text corresponds to the n-th bold in the Japanese source. */
+function linkify(html, jaHtml, ctx){
+  const ja = [...jaHtml.matchAll(/<b>(.*?)<\/b>/g)].map(m=>m[1]);
+  let i = 0;
+  return html.replace(/<b>(.*?)<\/b>/g, (m,label)=>{
+    const q = (ja[i++] || label) + ' ' + ctx;
+    return `<a class="mlink" href="${mapUrl(q)}" target="_blank" rel="noopener">${label}</a>`;
+  });
+}
+
 function card(o){
-  const photos = o.ph.map(p=>
-    `<figure><img loading="lazy" src="${p.u}" alt="${p.cap}">
-     <figcaption><b>${p.cap}</b><small>${p.cr} — ${C}</small></figcaption></figure>`).join('');
+  const T = L[lang];
+  const lk = f => linkify(t(o,f), o[f], o.place);
+  const photos = o.ph.map((p,i)=>
+    `<figure><img loading="lazy" src="${p.u}" alt="${cap(o,i)}">
+     <figcaption><b>${cap(o,i)}</b><small>${p.cr} — ${C}</small></figcaption></figure>`).join('');
   const tl = (arr,cls)=> `<ul class="tl ${cls}">` + arr.map(r=>
     `<li><time>${r[0]}</time><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</li>`).join('') + `</ul>`;
   return `<article class="card" data-pref="${o.pref}">
@@ -438,29 +488,36 @@ function card(o){
     <div class="body">
       <div class="left">
         <div class="yomi">${o.yomi}</div>
-        <h2>${o.name}</h2>
+        <h2>${t(o,'name')}</h2>
         <div class="pills">
-          <span class="hot">東京から ${o.time}</span>
-          <span>${o.place}</span>
-          <span class="q">静けさ ${stars(o.quiet)}</span>
-          ${o.pills.map(p=>`<span>${p}</span>`).join('')}
+          <span class="hot">${T.from} ${t(o,'time')}</span>
+          <span>${t(o,'place')}</span>
+          <span class="q">${T.quiet} ${stars(o.quiet)}</span>
+          ${t(o,'pills').map(p=>`<span>${p}</span>`).join('')}
         </div>
-        <p class="lead">${o.lead}</p>
-        <div class="sec"><h3>なぜ空いているか</h3><p>${o.why}</p></div>
-        <div class="sec"><h3>泉質</h3><p>${o.sen}</p></div>
-        <div class="sec"><h3>行き方</h3><p>${o.route}</p></div>
-        <div class="sec"><h3>楽しみ方</h3><p>${o.fun}</p></div>
-        <div class="sec"><h3>食べる</h3><p>${o.eat}</p></div>
-        <div class="sec"><h3>宿の例</h3><div class="inns">${o.inns.map(i=>`<span>${i}</span>`).join('')}</div></div>
-        <div class="maparea"><button class="mapbtn" data-q="${o.map}">📍 地図を開く</button></div>
+        <p class="lead">${lk('lead')}</p>
+        <div class="sec"><h3>${T.why}</h3><p>${lk('why')}</p></div>
+        <div class="sec"><h3>${T.sen}</h3><p>${t(o,'sen')}</p></div>
+        <div class="sec"><h3>${T.route}</h3><p>${t(o,'route')}</p></div>
+        <div class="sec"><h3>${T.fun}</h3><p>${lk('fun')}</p></div>
+        <div class="sec"><h3>${T.eat}</h3><p>${lk('eat')}</p></div>
+        <div class="sec"><h3>${T.inns}</h3><div class="inns">${t(o,'inns').map((label,i)=>
+          `<a href="${mapUrl(o.inns[i].replace(/[（(].*$/,'').trim()+' '+o.place)}" target="_blank" rel="noopener">${label}</a>`).join('')}</div></div>
+        <div class="maparea"><button class="mapbtn" data-q="${o.map}">${T.map}</button></div>
       </div>
       <div class="right">
-        <h3>モデルコース｜1泊2日</h3>
-        <p class="daylabel">DAY 1</p>${tl(o.d1,'')}
-        <p class="daylabel d2">DAY 2</p>${tl(o.d2,'d2')}
+        <h3>${T.course}</h3>
+        <p class="daylabel">DAY 1</p>${tl(t(o,'d1'),'')}
+        <p class="daylabel d2">DAY 2</p>${tl(t(o,'d2'),'d2')}
       </div>
     </div>
   </article>`;
+}
+
+function chrome(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-ja][data-en]').forEach(el=>{ el.innerHTML = el.dataset[lang]; });
+  document.getElementById('langbtn').textContent = L[lang].btn;
 }
 
 function render(){
@@ -468,7 +525,23 @@ function render(){
     .filter(o=> filter==='all' || o.pref===filter)
     .sort((a,b)=> sort==='time' ? a.mins-b.mins : (b.quiet-a.quiet)||(a.mins-b.mins));
   list.innerHTML = rows.map(card).join('');
-  countEl.textContent = `${rows.length} 件`;
+  countEl.textContent = L[lang].unit(rows.length);
+}
+
+document.getElementById('langbtn').addEventListener('click',()=>{
+  lang = lang==='ja' ? 'en' : 'ja';
+  try{ localStorage.setItem('onsen-lang', lang); }catch(e){}
+  chrome(); render();
+});
+/* ?lang=en / ?lang=ja wins, then the last choice, then the browser's language */
+const urlLang = new URLSearchParams(location.search).get('lang');
+if(urlLang==='en' || urlLang==='ja'){ lang = urlLang; }
+else {
+  try{
+    const saved = localStorage.getItem('onsen-lang');
+    if(saved==='en' || saved==='ja') lang = saved;
+    else if(!/^ja\b/i.test(navigator.language||'')) lang = 'en';
+  }catch(e){ if(!/^ja\b/i.test(navigator.language||'')) lang='en'; }
 }
 
 document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{
@@ -485,14 +558,14 @@ document.querySelectorAll('.chip[data-s]').forEach(b=>b.addEventListener('click'
 document.addEventListener('click', e=>{
   const b = e.target.closest('.mapbtn'); if(!b) return;
   const area=b.parentElement, box=area.querySelector('.mapbox');
-  if(box){ box.remove(); b.textContent='📍 地図を開く'; return; }
+  if(box){ box.remove(); b.textContent=L[lang].map; return; }
   const d=document.createElement('div'); d.className='mapbox';
   d.innerHTML='<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q='
-    + encodeURIComponent(b.dataset.q) + '&hl=ja&z=13&output=embed"></iframe>';
-  area.appendChild(d); b.textContent='地図を閉じる';
+    + encodeURIComponent(b.dataset.q) + '&hl=' + lang + '&z=13&output=embed"></iframe>';
+  area.appendChild(d); b.textContent=L[lang].mapClose;
 });
 
-render();
+chrome(); render();
 </script>
 <script src="devbar.js"></script>
 </body>
